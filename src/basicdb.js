@@ -252,7 +252,7 @@ export class BasicFileDB {
         uuid: entry.uuid,
         ref: entry.uuid,
         zone: zone.name,
-        context: aclStatus.context.toJSON(),
+        context: aclStatus.context?.toJSON(),
         value: entry.toJSON(),
       }
       const doneFct = (entry) => {
@@ -487,7 +487,7 @@ export class BasicFileDB {
         uuid: niddesc.fileid,
         ref: uuid,
         zone: niddesc.zone,
-        context: aclStatus.context.toJSON(),
+        context: aclStatus.context?.toJSON(),
       }
       this.logReq(aclStatus, opdesc)
 
@@ -519,7 +519,7 @@ export class BasicFileDB {
         uuid: niddesc.fileid,
         ref: niddesc.ref,
         zone: niddesc.zone,
-        context: aclStatus.context.toJSON(),
+        context: aclStatus.context?.toJSON(),
         value: niddesc,
       }
       this.logReq(aclStatus, opdesc)
@@ -545,7 +545,7 @@ export class BasicFileDB {
     }
     const now = new Date()
     const iddesc = this.storageId[fileid]
-    const accessEntry = { date: now, client: aclStatus.context.toJSON() }
+    const accessEntry = { date: now, client: aclStatus.context?.toJSON() }
     const opdesc = {
       operation: 'acc_conn',
       uuid: iddesc.fileid,
@@ -588,7 +588,7 @@ export class BasicFileDB {
         uuid: '-',
         ref: media.uuid,
         zone: media.zone.name,
-        context: aclStatus.context.toJSON(),
+        context: aclStatus.context?.toJSON(),
       }
       this.logReq(aclStatus, opdesc)
       media.getRealMd5(none, done)

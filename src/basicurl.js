@@ -172,7 +172,7 @@ export class BasicUrlEntry {
     return {
       uuid: this.uuid,
       zone: this.zone.name,
-      context: this.aclStatus.context.toJSON(),
+      context: this.aclStatus.context?.toJSON(),
       url: this.url,
       mimetype: this.mimetype,
       encoding: this.encoding,

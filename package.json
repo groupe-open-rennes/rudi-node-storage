@@ -2,15 +2,15 @@
   "name": "rudi-node-storage",
   "author": "Laurent Morin",
   "license": "EUPL-1.2",
-  "version": "2.7.8",
+  "version": "2.9.0",
   "description": "",
   "main": "run-rudinode-storage.js",
   "type": "module",
   "scripts": {
-    "start": "npx nodemon run-rudinode-storage.js",
-    "debug": "npx nodemon run-rudinode-storage.js -p 3201 -l './_logs' --revision \"r$(git rev-parse  HEAD)\" --ini ./rudi_storage_custom.ini",
-    "debug_ini": "npx nodemon run-rudinode-storage.js --ini local.ini",
-    "docker": "./node_modules/.bin/nodemon run-rudinode-storage.js -p ${L_PORT} -l ${L_LOGNAME}",
+    "start": "node --watch --watch-path=./src run-rudinode-storage.js",
+    "debug": "node --watch --watch-path=./src run-rudinode-storage.js -p 3201 -l './_logs' --revision \"r$(git rev-parse  HEAD)\" --ini ./rudi_storage_custom.ini",
+    "debug_ini": "node --watch --watch-path=./src run-rudinode-storage.js --ini local.ini",
+    "docker": "node --watch --watch-path=./src run-rudinode-storage.js -p ${L_PORT} -l ${L_LOGNAME}",
     "test": "echo \"Error: no test specified\" && exit 1",
     "lint": "prettier -c \"**/*.js\" && eslint \"**/*.js\"",
     "prettify": "prettier --write \"**/*.js\""
@@ -18,37 +18,26 @@
   "dependencies": {
     "@aqmo.org/jwt-lib": "^1.1.15",
     "@aqmo.org/rudi_logger": "^1.1.7",
-    "brace-expansion": "^5.0.13",
     "express": "5.3.0",
     "ini": "^7.0.0",
     "magic-bytes.js": "^1.13.1",
-    "md5": "^2.3.0",
     "minimist": "^1.2.8",
-    "mongodb": "6.9.0",
-    "path-to-regexp": "^8.4.2",
-    "proxy-addr": "^2.0.8",
-    "qs": "^6.17.1",
+    "mongodb": "7.10.0",
     "uuid": "^14.0.3"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.2",
-    "@babel/eslint-parser": "^8.1.2",
-    "@babel/preset-env": "^8.0.7",
-    "chokidar": "^5.0.0",
-    "eslint": "^10.15.0",
-    "eslint-config-prettier": "^10.1.8",
+    "@babel/core": "^8.1.5",
+    "@babel/eslint-parser": "^8.1.5",
+    "@babel/preset-env": "^8.1.5",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-unused-imports": "^4.4.1",
-    "globals": "^17.14.0",
-    "minimatch": "^11.0.9",
-    "nodemon": "^3.1.14",
-    "prettier": "^3.10.1"
+    "globals": "^17.15.0",
+    "minimatch": "^11.0.11",
+    "prettier": "^3.10.2"
   },
   "overrides": {
-    "chokidar": "$chokidar",
-    "minimatch": "$minimatch"
-  },
-  "couldHaveDependencies": {
-    "unix-dgram": "^2.0.4"
+    "minimatch": "^11.0.11"
   }
 }

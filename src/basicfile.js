@@ -186,7 +186,7 @@ export class BasicFileEntry {
     return {
       uuid: this.uuid,
       zone: this.zone.name,
-      context: this.aclStatus.context.toJSON(),
+      context: this.aclStatus.context?.toJSON(),
       filename: this.filename,
       mimetype: this.mimetype,
       encoding: this.encoding,
